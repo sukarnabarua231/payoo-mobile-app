@@ -14,7 +14,7 @@
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class=" w-[450px] mx-auto bg-[#f4f5f7] ">
+<body class=" w-[450px] mx-auto bg-[#f4f5f7] h-[100vw]">
     <div class="bg-white border-b-2 border-[#f4f5f7] rounded-2xl pb-6">
         <nav class="flex justify-between items-center border-b-2 border-[#08080880] p-6 mb-4">
         <div class="flex">
@@ -34,27 +34,27 @@
     </div>
 
     <section id="all-selected-btn" class="grid grid-cols-3 gap-3 px-6">
-        <div id="add-money-parent" class="selected-btn border-[#0874f2] bg-[#0874f20d] w-[123px] h-[90px] text-[#08080880] border-1  flex flex-col items-center justify-center rounded-xl">
+        <div id="add-money-parent" class="selected-btn border-[#0808081a] w-[123px] h-[90px] text-[#08080880] border-1  flex flex-col items-center justify-center rounded-xl">
             <img src="assets/wallet1.png" alt="">
             <p>Add Money</p>
         </div>
-        <div id="cashOut-parent" class="selected-btn border-[#0874f2] bg-[#0874f20d] w-[123px] h-[90px] text-[#08080880] border-1 flex flex-col items-center justify-center rounded-xl">
+        <div id="cashOut-parent" class="selected-btn border-[#0808081a] w-[123px] h-[90px] text-[#08080880] border-1 flex flex-col items-center justify-center rounded-xl">
             <img src="assets/send1.png" alt="">
             <p> CashOut</p>
         </div>
-        <div id="transfer-money-parent" class="selected-btn border-[#0874f2] bg-[#0874f20d] w-[123px] h-[90px] text-[#08080880] border-1 flex flex-col items-center justify-center rounded-xl">
+        <div id="transfer-money-parent" class="selected-btn border-[#0808081a] w-[123px] h-[90px] text-[#08080880] border-1 flex flex-col items-center justify-center rounded-xl">
             <img src="assets/money1.png" alt="">
             <p>Transfer Money</p>
         </div>
-        <div  id="get-bonus-parent" class="selected-btn border-[#0874f2] bg-[#0874f20d] w-[123px] h-[90px] text-[#08080880] border-1  flex flex-col items-center justify-center rounded-xl">
+        <div  id="get-bonus-parent" class="selected-btn border-[#0808081a] w-[123px] h-[90px] text-[#08080880] border-1  flex flex-col items-center justify-center rounded-xl">
             <img src="assets/bonus1.png" alt="">
             <p>Get Bonus</p>
         </div>
-        <div id="pay-bill-parent" class="selected-btn border-[#0874f2] bg-[#0874f20d] w-[123px] h-[90px] text-[#08080880] border-1  flex flex-col items-center justify-center rounded-xl">
+        <div id="pay-bill-parent" class="selected-btn border-[#0808081a] w-[123px] h-[90px] text-[#08080880] border-1  flex flex-col items-center justify-center rounded-xl">
             <img src="assets/purse1.png" alt="">
             <p>Pay Bill</p>
         </div>
-        <div class="selected-btn border-[#0874f2] bg-[#0874f20d] w-[123px] h-[90px] text-[#08080880] border-1  flex flex-col items-center justify-center rounded-xl">
+        <div id="transaction-parent" class="selected-btn border-[#0808081a] w-[123px] h-[90px] text-[#08080880] border-1  flex flex-col items-center justify-center rounded-xl">
             <img src="assets/transaction1.png" alt="">
             <p>Transaction</p>
         </div>
@@ -186,8 +186,22 @@
         <button id="pay-bill-btn" class="btn bg-[#0874f2] mt-4 w-full rounded-3xl p-6 text-white">Add Money</button>
     </form>
     </section>
-    </div>
 
-    <script src="js/home.js"></script>
+<!-- transaction section -->
+    <section id="transaction-form" style="display: none; " class="form cursor-pointer">
+        <div class=" ">
+            <div class="flex justify-between items-center gap-40 my-4">
+                <h2 class="text-xl font-bold">Transaction History</h2>
+                <p class="text-[#08080880]">View all</p>
+            </div >
+             <section id="transaction-card" class= "bg-white p-4 rounded-lg w-[410px] mx-auto mt-5">
+               
+            </section>
+        </div>
+    </section>
+</div>
+
+   
+<script src="js/home.js"></script>
 </body>
 </html>

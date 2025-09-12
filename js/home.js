@@ -1,3 +1,5 @@
+const transactionData = [];
+
 function getInputValueNumber(id){
     const inputValue = document.getElementById(id).value;
     const inputValueNumber = parseInt(inputValue);
@@ -25,8 +27,8 @@ function getSelectedBtn (id){
         btn.classList.remove('border-[#0874f2]' ,'bg-[#0874f20d]');
         btn.classList.add('border-[#0808081a]')
     }
-    document.getElementById(id).classList.add('border-[#0874f2]','bg-[#0874f20d]');
-    document.getElementById(id).classList.remove('border-[#0808081a]')
+   document.getElementById(id).classList.remove("border-[#0808081a]")
+    document.getElementById(id).classList.add("border-[#0874f2]","bg-[#0874f20d]")
 }
 
 // for add money
@@ -56,6 +58,11 @@ document.getElementById('add-money-btn').addEventListener('click',function(e){
 
     document.getElementById('available-balance').innerText = finalAmount;
 
+    const data = {
+        name:'Add Money',
+        date: new Date().toLocaleTimeString()
+    }
+    transactionData.push(data)
 })
 
 // for withdraw money
@@ -82,6 +89,12 @@ document.getElementById('withdraw-btn').addEventListener('click',function(e){
     }
     const finalAmount =  availableBalance - withdrawAmount;
     document.getElementById('available-balance').innerText = finalAmount;
+
+    const data = {
+        name:'CashOut',
+        date: new Date().toLocaleTimeString()
+    }
+    transactionData.push(data)
 })
 
 // for transfer money
@@ -108,6 +121,12 @@ document.getElementById('transfer-btn').addEventListener('click',function(e){
     }
     const finalAmount = availableBalance - transferAmount;
     document.getElementById('available-balance').innerText = finalAmount;
+
+    const data = {
+        name:'Transfer Money',
+        date: new Date().toLocaleTimeString()
+    }
+    transactionData.push(data)
 
 })
 // for get bonus
@@ -142,4 +161,44 @@ document.getElementById('pay-bill-btn').addEventListener('click',function(e){
     const finalAmount = availableBalance - payAmount;
     document.getElementById('available-balance').innerText = finalAmount;
 
+    
+    const data = {
+        name:'Pay Bill',
+        date: new Date().toLocaleTimeString()
+    }
+    transactionData.push(data)
+
+})
+
+// for transaction
+document.getElementById('transaction-parent').addEventListener('click',function(e){
+    e.preventDefault();
+    handleToggle('transaction-form');
+    getSelectedBtn('transaction-parent')
+})
+document.getElementById('transaction-form').addEventListener('click',function(e){
+    e.preventDefault();
+    const transactionDataContainer = document.getElementById('transaction-card');
+
+    for (const data of transactionData){
+        const div = document.createElement("div");
+        div.innerHTML = ` <div class="left-div flex justify-between items-center py-3 gap-3">
+                    <div class = "flex gap-5">
+                    <div class="p-3 rounded-full bg-[#0808080d]">
+                        <img src="assets/wallet1.png" alt="">
+                    </div>
+                    <div>
+                        <h1>${data.name}</h1>
+                        <p>${data.date}</p>
+                    </div>
+                    </div>
+                    <div>
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                    </div>
+                </div>
+                `
+        
+        transactionDataContainer.appendChild(div)
+    }
+   
 })
